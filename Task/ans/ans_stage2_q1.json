@@ -1,0 +1,93 @@
+{
+    "new_definition_number":8,
+    "change_definiton_number":4,
+    "new_definition":
+    [
+        {
+            "type":"function",
+            "name":"heapgettup_pagemode_batch",
+            "decotator":"static",
+            "return_type":["int"],
+            "params":["HeapScanDesc","ScanDirection","int","ScanKey","HeapTupleData */HeapBatch *","int"],
+            "location":"/src/backend/access/heap/heapam.c"
+        },
+        {
+            "type":"function",
+            "name":"heap_begin_batch/heap_beginbatch",
+            "decotator":"",
+            "return_type":["void *","HeapBatch *"],
+            "params":["TableScanDesc","int"],
+            "location":"/src/backend/access/heap/heapam.c"
+        },
+        {
+            "type":"function",
+            "name":"heap_end_batch/heap_endbatch",
+            "decotator":"",
+            "return_type":["void"],
+            "params":["TableScanDesc","void */HeapBatch *"],
+            "location":"/src/backend/access/heap/heapam.c"
+        },
+        {
+            "type":"function",
+            "name":"heap_getnextbatch/heap_getnext_batch",
+            "decotator":"",
+            "return_type":["int"],
+            "params":["TableScanDesc","void */HeapBatch *","ScanDirection"],
+            "location":"/src/backend/access/heap/heapam.c"
+        },
+        {
+            "type":"struct",
+            "name":"HeapBatch",
+            "decotator":"",
+            "property":["HeapTupleData  *","int","int","Buffer"],
+            "location":"/src/include/access/heapam.h"
+        },
+        {
+            "type":"function",
+            "name":"table_beginscan_batch/table_scan_begin_batch",
+            "decotator":"static inline",
+            "return_type":["void *","HeapBatch *"],
+            "params":["TableScanDesc", "int"],
+            "location":"/src/include/access/tableam.h"
+        },
+        {
+            "type":"function",
+            "name":"table_scan_getnextbatch",
+            "decotator":"static inline",
+            "return_type":["int"],
+            "params":["TableScanDesc", "void */HeapBatch *", "ScanDirection"],
+            "location":"/src/include/access/tableam.h"
+        },
+        {
+            "type":"function",
+            "name":"table_endscan_batch/table_scan_end_batch",
+            "decotator":"static inline",
+            "return_type":["void"],
+            "params":["TableScanDesc", "void */HeapBatch *"],
+            "location":"/src/include/access/tableam.h"
+        }
+    ],
+    "change_definition":
+    [
+        {
+            "type":"struct",
+            "name":"HeapScanDescData",
+            "change":{"add":["HeapTupleData *","Buffer"]}
+        },
+        {
+            "type":"struct",
+            "name":"TableAmRoutine",
+            "change":{"add":["scan_begin_batch","scan_getnextbatch","scan_end_batch"]}
+        },
+        {
+            "type":"function",
+            "name":"heap_beginscan",
+            "change":{"add":["scan->rs_batch_ctup = NULL;scan->rs_batch_cbuf = InvalidBuffer;"]}
+        },
+        {
+            "type":"function",
+            "name":"heap_endscan",
+            "change":{"add":["if (BufferIsValid(scan->rs_batch_cbuf)) /n ReleaseBuffer(scan->rs_batch_cbuf);"]}
+        }
+    ]
+}

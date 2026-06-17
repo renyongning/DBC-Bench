@@ -1,0 +1,61 @@
+{              
+      "new_definition_number": 3,                                                          
+      "change_definiton_number": 3,
+      "new_definition": [                                                                                            
+          {
+              "type": "function",                                                                                    
+              "name": "advance_aggregates_batch/advance_batch_aggregates",                                                                  
+              "decotator": "static",                                                                               
+              "return_type": ["void"],
+              "params": ["AggState *", "TupleBatch *"],
+              "location": "/src/backend/executor/nodeAgg.c"
+          },
+          {
+              "type": "function",
+              "name": "agg_retrieve_direct_batch",
+              "decotator": "static",
+              "return_type": ["TupleTableSlot *"],
+              "params": ["AggState *"],
+              "location": "/src/backend/executor/nodeAgg.c"
+          },
+          {
+              "type": "function",
+              "name": "AggCanUsePlainBatch",
+              "decotator": "static",
+              "return_type": ["bool"],
+              "params": ["AggState *"],
+              "location": "/src/backend/executor/nodeAgg.c"
+          }
+      ],
+      "change_definition": [
+          {
+              "type": "function",
+              "name": "ExecAgg",
+              "change": {
+                  "add": [
+                      "case AGG_PLAIN: result = node->retrieve_plain(node); break;"
+                  ]
+              }
+          },
+          {
+              "type": "function",
+              "name": "ExecInitAgg",
+              "change": {
+                  "add": [
+                      "if (AggCanUsePlainBatch(aggstate)) aggstate->retrieve_plain = agg_retrieve_direct_batch;",
+                      "else",
+                      "aggstate->retrieve_plain = agg_retrieve_direct;"
+                  ]
+              }
+          },
+          {
+              "type": "struct",
+              "name": "AggState",
+              "change": {
+                  "add": [
+                      "AggRetrievePlainFn retrieve_plain"
+                  ]
+              }
+          }
+      ]
+  }

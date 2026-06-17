@@ -1,0 +1,15 @@
+src/backend/access/heap/heapam.c
+src/backend/access/heap/heapam_handler.c
+src/include/access/heapam.h
+src/include/access/tableam.h
+src/backend/access/table/tableam.c
+src/backend/executor/execBatch.c
+src/backend/executor/execScan.c
+src/backend/executor/nodeSeqscan.c
+src/backend/utils/init/globals.c
+src/backend/utils/misc/guc_parameters.dat
+src/include/executor/execBatch.h
+src/include/executor/execScan.h
+src/include/executor/executor.h
+src/include/nodes/execnodes.h
+src/backend/executor/execProcnode.c

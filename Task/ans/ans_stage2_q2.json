@@ -1,0 +1,146 @@
+{
+    "new_definition_number": 13,
+    "change_definiton_number": 5,
+    "new_definition":
+    [
+        {
+            "type":"function",
+            "name":"heap_materialize_batch_all",
+            "decotator":"",
+            "return_type":["void"],
+            "params":["void *","TupleTableSlot **","int"],
+            "location":"/src/backend/access/heap/heapam.c"
+        },
+        {
+            "type":"function",
+            "name":"ScanCanUseBatching",
+            "decotator":"",
+            "return_type":["bool"],
+            "params":["ScanState *","int"],
+            "location":"/src/backend/executor/execScan.c"
+        },
+        {
+            "type":"function",
+            "name":"SeqNextBatch",
+            "decotator":"static",
+            "return_type":["bool"],
+            "params":["SeqScanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"SeqNextBatchMaterialize/SeqNextMaterializeBatch",
+            "decotator":"static",
+            "return_type":["bool"],
+            "params":["SeqScanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecSeqScanBatchSlot/ExecSeqScanSlotBatch",
+            "decotator":"static",
+            "return_type":["TupleTableSlot *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecSeqScanBatchSlotWithQual/ExecSeqScanSlotWithQual/Batch",
+            "decotator":"static",
+            "return_type":["TupleTableSlot *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecSeqScanBatchSlotWithProject/ExecSeqScanSlotWithProjectBatch",
+            "decotator":"static",
+            "return_type":["TupleTableSlot *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecSeqScanBatchSlotWithQualProject/ExecSeqScanSlotWithQualProjectBatch",
+            "decotator":"static",
+            "return_type":["TupleTableSlot *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"SeqScanInitBatching/SeqScanInitBatch/SeqScanBatchInit",
+            "decotator":"static",
+            "return_type":["void"],
+            "params":["SeqScanState *","int"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecScanExtendedBatchSlot/ExecScanExtendedSlotBatch",
+            "decotator":"static inline",
+            "return_type":["TupleTableSlot *"],
+            "params":["ScanState *","ExecScanAccessBatchMtd","ExprState *","ProjectionInfo *"],
+            "location":"/src/include/executor/execScan.h"
+        },
+        {
+            "type":"function",
+            "name":"heapam_batch_callbacks",
+            "decotator":"static",
+            "return_type":["const TupleBatchOps *"],
+            "params":["Relation"],
+            "location":"/src/backend/access/heap/heapam_handler.c"
+        },
+        {
+            "type":"function",
+            "name":"table_batch_callbacks",
+            "decotator":"",
+            "return_type":["const TupleBatchOps *"],
+            "params":["Relation"],
+            "location":"/src/backend/access/table/tableam.c"
+        },
+        {
+            "type":"function",
+            "name":"table_supports_batching",
+            "decotator":"static inline",
+            "return_type":["bool"],
+            "params":["Relation"],
+            "location":"/src/include/access/tableam.h"
+        },
+        {
+            "type":"variable",
+            "name":"executor_batching",
+            "decotator":"",
+            "datatype":"bool",
+            "location":"/src/backend/utils/init/globals.c"
+        }
+    ],
+    "change_definition":
+    [
+        {
+            "type":"struct",
+            "name":"TableAmRoutine",
+            "change":{"add":["batch_callbacks"]}
+        },
+        {
+            "type":"struct",
+            "name":"PlanState",
+            "change":{"add":["ps_Batch"]}
+        },
+        {
+            "type":"function",
+            "name":"ExecInitSeqScan",
+            "change":{"add":["use_batching = ScanCanUseBatching(&scanstate->ss, eflags);","ExecInitScanTupleSlot with TTSOpsHeapTuple when use_batching","SeqScanInitBatching(scanstate, eflags)"]}
+        },
+        {
+            "type":"function",
+            "name":"ExecEndSeqScan",
+            "change":{"add":["ScanResetBatching(&node->ss, true);"]}
+        },
+        {
+            "type":"function",
+            "name":"ExecReScanSeqScan",
+            "change":{"add":["ScanResetBatching(&node->ss, false);"]}
+        }
+    ]
+}

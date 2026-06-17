@@ -1,0 +1,113 @@
+{
+    "new_definition_number": 10,
+    "change_definiton_number": 5,
+    "new_definition":
+    [
+        {
+            "type":"struct",
+            "name":"QualBatchContext",
+            "decotator":"",
+            "property":["List *","Bitmapset *","bool","AttrNumber"],
+            "location":"/src/backend/executor/execExpr.c"
+        },
+        {
+            "type":"function",
+            "name":"qual_batchable_walker",
+            "decotator":"static",
+            "return_type":["bool"],
+            "params":["Node *","void *"],
+            "location":"/src/backend/executor/execExpr.c"
+        },
+        {
+            "type":"function",
+            "name":"BatchVectorFindAttColno",
+            "decotator":"static",
+            "return_type":["int16"],
+            "params":["const BatchVector *","AttrNumber"],
+            "location":"/src/backend/executor/execExpr.c"
+        },
+        {
+            "type":"function",
+            "name":"BatchVectorOffsetForVarExpr",
+            "decotator":"static",
+            "return_type":["int16"],
+            "params":["Expr *","const BatchVector *"],
+            "location":"/src/backend/executor/execExpr.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecInitQualBatch",
+            "decotator":"",
+            "return_type":["ExprState *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/execExpr.c"
+        },
+        {
+            "type":"function",
+            "name":"mask_init_all_ones",
+            "decotator":"static inline",
+            "return_type":["void"],
+            "params":["uint64 *","int","int"],
+            "location":"/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecQualBatchInitMask",
+            "decotator":"",
+            "return_type":["void"],
+            "params":["ExprState *","ExprEvalStep *","ExprContext *"],
+            "location":"/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecQualBatchTerm",
+            "decotator":"",
+            "return_type":["void"],
+            "params":["ExprState *","ExprEvalStep *","ExprContext *"],
+            "location":"/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecQualBatch",
+            "decotator":"",
+            "return_type":["int"],
+            "params":["ExprState *","ExprContext *","TupleBatch *"],
+            "location":"/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type":"struct",
+            "name":"BatchQualTerm",
+            "decotator":"",
+            "property":["BatchQualTermKind","bool","int16","int16","Datum","bool","FmgrInfo *","Oid"],
+            "location":"/src/include/executor/execExpr.h"
+        }
+    ],
+    "change_definition":
+    [
+        {
+            "type":"struct",
+            "name":"ExprState",
+            "change":{"add":["void *batch_private"]}
+        },
+        {
+            "type":"struct",
+            "name":"ExprEvalStep",
+            "change":{"add":["qualbatch_init","qualbatch_term"]}
+        },
+        {
+            "type":"struct",
+            "name":"PlanState",
+            "change":{"add":["ExprState *qual_batch"]}
+        },
+        {
+            "type":"function",
+            "name":"ExecScanExtendedBatch",
+            "change":{"add":["ExprState *qual_batch = node->ps.qual_batch;","int qualified = 0;","ResetExprContext(econtext);","if (qual_batch) { qualified = ExecQualBatch(qual_batch, econtext, b); } else { ... }","InstrCountFiltered1(node, b->nvalid - qualified);"]}
+        },
+        {
+            "type":"function",
+            "name":"ExecInterpExpr",
+            "change":{"add":["&&CASE_EEOP_QUAL_BATCH_INITMASK,\n &&CASE_EEOP_QUAL_BATCH_TERM,\n"]}
+        }
+    ]
+}

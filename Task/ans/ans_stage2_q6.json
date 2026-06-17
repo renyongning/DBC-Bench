@@ -1,0 +1,92 @@
+{
+    "new_definition_number": 8,
+    "change_definiton_number": 6,
+    "new_definition": [
+        {
+            "type": "function",
+            "name": "ExecBuildBatchVector",
+            "decotator": "static pg_attribute_always_inline",
+            "return_type": ["void"],
+            "params": ["ExprState *", "ExprEvalStep *", "ExprContext *", "TupleBatch *"],
+            "location": "/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type": "function",
+            "name": "ExecBuildInnerBatchVector",
+            "decotator": "",
+            "return_type": ["void"],
+            "params": ["ExprState *", "ExprEvalStep *", "ExprContext *"],
+            "location": "/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type": "function",
+            "name": "ExecBuildOuterBatchVector",
+            "decotator": "",
+            "return_type": ["void"],
+            "params": ["ExprState *", "ExprEvalStep *", "ExprContext *"],
+            "location": "/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type": "function",
+            "name": "ExecBuildScanBatchVector",
+            "decotator": "",
+            "return_type": ["void"],
+            "params": ["ExprState *", "ExprEvalStep *", "ExprContext *"],
+            "location": "/src/backend/executor/execExprInterp.c"
+        },
+        {
+            "type": "function",
+            "name": "slot_getsomeattrs_batch",
+            "decotator": "",
+            "return_type": ["void"],
+            "params": ["struct TupleBatch *", "int"],
+            "location": "/src/backend/executor/execTuples.c"
+        },
+        {
+            "type": "struct",
+            "name": "BatchVector",
+            "decotator": "",
+            "property": ["AttrNumber *attnos", "int ncols", "int maxrows", "int last_var", "Datum **cols", "bool **nulls", "bool hasnull", "int nrows"],
+            "location": "/src/include/executor/execExpr.h"
+        },
+        {
+            "type":"function",
+            "name":"AggTransCanUseBatch",
+            "location":"/src/backend/executor/execExpr.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecAggPlainTransBatch",
+            "location":"/src/backend/executor/execExprInterp.c"
+        }
+    ],
+    "change_definition": [
+        {
+            "type": "enum",
+            "name": "ExprEvalOp",
+            "change": {"add": ["EEOP_INNER_FETCHSOME_BATCH", "EEOP_OUTER_FETCHSOME_BATCH", "EEOP_SCAN_FETCHSOME_BATCH", "EEOP_BUILD_INNER_BATCH_VECTOR", "EEOP_BUILD_OUTER_BATCH_VECTOR", "EEOP_BUILD_SCAN_BATCH_VECTOR"]}
+        },
+        {
+            "type": "struct",
+            "name": "ExprEvalStep",
+            "change": {"add": ["struct fetch_batch { int last_var; }", "struct batch_vector { struct BatchVector *bv; }"]}
+        },
+        {
+            "type": "struct",
+            "name": "ExprContext",
+            "change": {"add": ["TupleBatch *inner_batch", "TupleBatch *outer_batch", "TupleBatch *scan_batch"]}
+        },
+        {
+            "type":"function",
+            "name":"ExecInterpExpr"
+        },
+        {
+            "type":"function",
+            "name":"ExecBuildAggTransCall"
+        },
+        {
+            "type":"function",
+            "name":"ExecBuildAggTrans"
+        }
+    ]
+}

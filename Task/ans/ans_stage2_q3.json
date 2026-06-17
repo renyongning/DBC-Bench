@@ -1,0 +1,89 @@
+{
+    "new_definition_number": 8,
+    "change_definiton_number": 3,
+    "new_definition":
+    [
+        {
+            "type":"function",
+            "name":"ExecSetExecProcNodeBatch",
+            "decotator":"",
+            "return_type":["void"],
+            "params":["PlanState *","ExecProcNodeBatchMtd"],
+            "location":"/src/backend/executor/execProcnode.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecProcNodeBatchFirst",
+            "decotator":"static",
+            "return_type":["TupleBatch *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/execProcnode.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecProcNodeBatchInstr",
+            "decotator":"static",
+            "return_type":["TupleBatch *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/execProcnode.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecProcNodeBatch",
+            "decotator":"static inline",
+            "return_type":["TupleBatch *"],
+            "params":["PlanState *"],
+            "location":"/src/include/executor/executor.h"
+        },
+        {
+            "type":"function",
+            "name":"ExecSeqScanBatch",
+            "decotator":"static",
+            "return_type":["TupleBatch *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecSeqScanBatchWithQual/ExecSeqScanWithQualBatch",
+            "decotator":"static",
+            "return_type":["TupleBatch *"],
+            "params":["PlanState *"],
+            "location":"/src/backend/executor/nodeSeqscan.c"
+        },
+        {
+            "type":"function",
+            "name":"ExecScanExtendedBatch",
+            "decotator":"static inline",
+            "return_type":["TupleBatch *"],
+            "params":["ScanState *","ExecScanAccessBatchMtd","ExprState *","ProjectionInfo *"],
+            "location":"/src/include/executor/execScan.h"
+        },
+        {
+            "type":"typedef",
+            "name":"ExecProcNodeBatchMtd",
+            "decotator":"",
+            "return_type":["TupleBatch *"],
+            "params":["PlanState *"],
+            "location":"/src/include/nodes/execnodes.h"
+        }
+    ],
+    "change_definition":
+    [
+        {
+            "type":"struct",
+            "name":"PlanState",
+            "change":{"add":["ExecProcNodeBatch","ExecProcNodeBatchReal"]}
+        },
+        {
+            "type":"function",
+            "name":"ExecInitNode",
+            "change":{"add":["if (result->ExecProcNodeBatch) ExecSetExecProcNodeBatch(result, result->ExecProcNodeBatch);"]}
+        },
+        {
+            "type":"function",
+            "name":"SeqScanInitBatching",
+            "change":{"add":["scanstate->ss.ps.ExecProcNodeBatch = ExecSeqScanBatch/ExecSeqScanBatchWithQual/NULL based on conditions"]}
+        }
+    ]
+}
