@@ -222,3 +222,14 @@ accuracy/cost/duration, and the averaged totals.
   [`Task/patchfile/`](Task/patchfile/) are the authoritative implementation.
 - Scoring is averaged over repeated runs (`test_number` in each stage script) to
   smooth out agent variance; the repetition count is configurable in the script.
+
+## 优化方案:
+源执行路径->  批处理路径
+file1 file2 ->file1 file2
+fun1 ...   -> batch_func1 -> file3
+stage1:code graph表示源执行路径树->批处理路径树 难点：如何在很大的code graph中准确抽取需要修改的函数
+stage2:code graph, struct如何处理
+stage3:
+生成:基于error trace的迭代 memos
+优化:query结果猜测性能问题原因  人工收集example用于参考
+     火焰图找性能瓶颈
